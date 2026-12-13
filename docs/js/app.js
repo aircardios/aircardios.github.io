@@ -9,6 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initPlatformTabs();
   initClipboardHandlers();
   initMobileMenu();
+  initScrollReveal();
+  initFaqToggle();
   populateDynamicConfig();
 });
 
@@ -105,8 +107,12 @@ function init3DWalletCard() {
   // 切换预设皮肤
   skinDots.forEach((dot) => {
     dot.addEventListener("click", () => {
-      skinDots.forEach((d) => d.classList.remove("ring-4", "ring-brand-400"));
+      skinDots.forEach((d) => {
+        d.classList.remove("ring-4", "ring-brand-400");
+        d.setAttribute("aria-pressed", "false");
+      });
       dot.classList.add("ring-4", "ring-brand-400");
+      dot.setAttribute("aria-pressed", "true");
 
       const skinClass = dot.getAttribute("data-skin");
       if (skinLayer) {
@@ -353,4 +359,55 @@ function showToast(message) {
   setTimeout(() => {
     toast.classList.remove("show");
   }, 2200);
+}
+
+/**
+ * 9. 滚动渐入动效 (IntersectionObserver + GPU 加速)
+ */
+function initScrollReveal() {
+  const els = document.querySelectorAll(".reveal");
+  if (!els.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+  );
+
+  els.forEach((el) => observer.observe(el));
+}
+
+/**
+ * 10. FAQ 渐进式展开交互
+ */
+function initFaqToggle() {
+  const faqItems = document.querySelectorAll("[data-faq-item]");
+  if (!faqItems.length) return;
+
+  faqItems.forEach((item) => {
+    const btn = item.querySelector("[data-faq-trigger]");
+    const panel = item.querySelector("[data-faq-panel]");
+    const icon = item.querySelector("[data-faq-icon]");
+    if (!btn || !panel) return;
+
+    btn.addEventListener("click", () => {
+      const isExpanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!isExpanded));
+      panel.classList.toggle("hidden", isExpanded);
+      if (icon) {
+        icon.classList.toggle("rotate-180", !isExpanded);
+      }
+    });
+  });
 }

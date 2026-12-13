@@ -132,25 +132,32 @@
 </head>
 
 <body
-  class="bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen relative overflow-x-hidden transition-colors duration-300">
+  class="bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 font-sans antialiased min-h-[100dvh] relative overflow-x-hidden transition-colors duration-300">
 
-  <!-- 科技微光背景光斑 -->
+  <!-- 无障碍跳过导航链接 -->
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-600 focus:text-white focus:text-sm focus:font-semibold shadow-lg">
+    跳转到正文内容
+  </a>
+
+  <!-- 科技微光背景光斑与表面纹理 -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-ambient-light dark:bg-ambient-dark"></div>
+  <div class="fixed inset-0 pointer-events-none z-0 bg-noise"></div>
 
   <!-- 顶部导航栏 (现代简约毛玻璃) -->
   <header
-    class="sticky top-0 z-50 w-full bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    class="sticky top-0 z-40 w-full bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <!-- 品牌 Logo -->
       <a href="index.html" class="flex items-center gap-3 group text-slate-900 dark:text-white">
         <div
-          class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-cyan-500 flex items-center justify-center text-xl text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform duration-200">
+          class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-lg text-white shadow-sm shadow-brand-600/25 group-hover:scale-105 transition-transform duration-200">
           🎴
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-xl font-bold tracking-tight">AirCard</span>
+          <span class="text-lg font-bold tracking-tight">AirCard</span>
           <span
-            class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+            class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/80 dark:border-brand-800/80">
             官方社区
           </span>
         </div>
@@ -221,6 +228,7 @@
     </div>
   </header>
 
+  <main id="main-content" class="relative z-10">
   <!-- 面包屑导航 -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -567,6 +575,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- 页脚 -->
   <footer
@@ -595,7 +604,7 @@
       </div>
 
       <div class="text-center text-xs text-slate-400 dark:text-slate-500 mt-8 space-y-1">
-        <p>本网站为 AirCard 中文汉化文档镜像，旨在方便中文用户阅读、学习与研究。所有权利归原作者 <a href="#" target="_blank" rel="noopener" class="hover:text-brand-600 dark:hover:text-brand-400 underline transition-colors">@mak5er</a> 和 <a href="#" target="_blank" rel="noopener" class="hover:text-brand-600 dark:hover:text-brand-400 underline transition-colors">@Lumid-Off</a> 所有。</p>
+        <p>本网站为 AirCard 中文汉化文档镜像，旨在方便中文用户阅读、学习与研究。所有权利归原作者 <span class="font-medium text-slate-600 dark:text-slate-300">@mak5er</span> 与 <a href="https://github.com/Lumid-Off" target="_blank" rel="noopener" class="hover:text-brand-600 dark:hover:text-brand-400 underline transition-colors">@Lumid-Off</a> 所有。</p>
         <p>© 2026 aircardios · MIT / GPL 开放源代码许可</p>
       </div>
     </div>

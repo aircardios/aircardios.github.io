@@ -183,25 +183,32 @@
 </head>
 
 <body
-  class="bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen relative overflow-x-hidden transition-colors duration-300">
+  class="bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 font-sans antialiased min-h-[100dvh] relative overflow-x-hidden transition-colors duration-300">
 
-  <!-- 科技微光背景光斑 -->
+  <!-- 无障碍跳过导航链接 -->
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-600 focus:text-white focus:text-sm focus:font-semibold shadow-lg">
+    跳转到正文内容
+  </a>
+
+  <!-- 科技微光背景光斑与表面纹理 -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-ambient-light dark:bg-ambient-dark"></div>
+  <div class="fixed inset-0 pointer-events-none z-0 bg-noise"></div>
 
   <!-- 顶部导航栏 (现代简约毛玻璃) -->
   <header
-    class="sticky top-0 z-50 w-full bg-white/80 dark:bg-[#090d16]/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    class="sticky top-0 z-40 w-full bg-white/80 dark:bg-[#090d16]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <!-- 品牌 Logo -->
-      <a href="#" class="flex items-center gap-3 group text-slate-900 dark:text-white">
+      <a href="index.html" class="flex items-center gap-3 group text-slate-900 dark:text-white">
         <div
-          class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-500 flex items-center justify-center text-xl text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform duration-200">
+          class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-lg text-white shadow-sm shadow-brand-600/25 group-hover:scale-105 transition-transform duration-200">
           🎴
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-xl font-bold tracking-tight">AirCard</span>
+          <span class="text-lg font-bold tracking-tight">AirCard</span>
           <span
-            class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+            class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/80 dark:border-brand-800/80">
             中文版
           </span>
         </div>
@@ -231,8 +238,11 @@
 
         <!-- 立即下载 CTA -->
         <a href="download.html"
-          class="hidden sm:inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-600/25 hover:shadow-brand-600/40 transition-all">
-          <span>⬇️ 立即下载</span>
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/25 transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>立即下载</span>
         </a>
 
         <!-- 移动端/平板汉堡菜单 (lg 以下展示) -->
@@ -274,70 +284,87 @@
     </div>
   </header>
 
+  <main id="main-content" class="relative z-10">
   <!-- Hero 首屏展区 (现代简约科技风) -->
-  <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28">
+  <section class="relative pt-14 pb-20 lg:pt-24 lg:pb-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <!-- 左侧核心文案 -->
         <div class="lg:col-span-7 flex flex-col items-start gap-6">
           <!-- 核心特性标签 -->
           <div class="flex flex-wrap items-center gap-2">
             <span
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
-              <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-              免越狱 (No Jailbreak)
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 border border-brand-200/80 dark:border-brand-800/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+              免越狱 No Jailbreak
             </span>
             <span
-              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 tabular-nums">
               实测支持 iOS 18+ / iOS 27
             </span>
             <span
-              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
-              基于 airlift 漏洞
+              class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80">
+              基于 airlift 协议
             </span>
           </div>
 
           <!-- 主标题 -->
           <h1
-            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.03em] text-slate-900 dark:text-white leading-[1.12]">
             重新定义你的 <br>
-            <span class="bg-gradient-to-r from-brand-600 via-brand-500 to-cyan-500 bg-clip-text text-transparent">
+            <span class="bg-gradient-to-r from-brand-600 to-sky-500 dark:from-brand-400 dark:to-sky-400 bg-clip-text text-transparent">
               Apple 钱包与锁屏按键
             </span>
           </h1>
 
           <!-- 副标题描述 -->
-          <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            AirCard 是一款专为 iOS 18+ 打造的无越狱美化神器。支持为 Apple Pay 与钱包卡片替换个性化卡面，并为锁屏数字密码键盘应用精美的 <code
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-[60ch]">
+            AirCard 是一款专为 iOS 18+ 打造的无越狱美化工具。支持为 Apple Pay 与钱包卡片替换个性化卡面，并为锁屏数字密码键盘应用 <code
               class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-mono text-sm">.passthm</code>
-            主题。全面支持 <strong>iPhone 手机端免电脑独立运行</strong>、macOS 与 Windows 三大平台！
+            主题。全面支持 <strong class="font-semibold text-slate-800 dark:text-slate-100">iPhone 手机端免电脑独立运行</strong>、macOS 与 Windows 三大平台。
           </p>
 
-          <!-- 操作按钮组 -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
+          <!-- 操作按钮组（主/次/三级清晰层级） -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
             <a href="download.html"
-              class="px-6 py-3.5 rounded-full text-base font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/30 hover:shadow-brand-600/40 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2">
-              <span>⚡ AirCard Download & IPA 下载中心</span>
-            </a>
-            <a href="https://191.bz/tendies-wallpaper?from=ghpaircard" target="_blank"
-              class="px-6 py-3.5 rounded-full text-base font-semibold bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/35 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2">
-              <span>✨ 交互壁纸</span>
+              class="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-tinted hover:shadow-tinted-lg hover:-translate-y-0.5 transition-all inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>AirCard Download &amp; IPA 下载</span>
             </a>
             <a href="tutorial.html"
-              class="px-6 py-3.5 rounded-full text-base font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 shadow-sm transition-all">
-              📖 查看图文教程
+              class="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 shadow-sm transition-all inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span>查看图文教程</span>
+            </a>
+            <a href="https://191.bz/tendies-wallpaper?from=ghpaircard" target="_blank" rel="noopener"
+              class="px-4 py-3 rounded-full text-sm font-semibold text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/60 transition-all inline-flex items-center gap-1.5">
+              <span>探索交互壁纸</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
             </a>
           </div>
 
           <!-- 原生平台一览小注 -->
           <div
-            class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200/80 dark:border-slate-800/80 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">三端原生支持：</span>
-            <span class="flex items-center gap-1">📱 AirCard IPA 侧载 (免电脑)</span>
-            <span>·</span>
-            <span class="flex items-center gap-1">🍎 macOS 通用版 (DMG)</span>
-            <span>·</span>
-            <span class="flex items-center gap-1">🪟 Windows 原生版 (EXE)</span>
+            class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-slate-200/80 dark:border-slate-800/80 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <span class="font-semibold text-slate-700 dark:text-slate-300">三端原生支持</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              AirCard IPA 侧载 (免电脑)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+              macOS 通用版 (DMG)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+              Windows 原生版 (EXE)
+            </span>
           </div>
         </div>
 
@@ -474,127 +501,128 @@
     </div>
   </section>
 
-  <!-- 核心功能特性矩阵 (现代简约 6 栅格) -->
+  <!-- 核心功能特性矩阵 (非对称 Bento 栅格) -->
   <section id="features"
-    class="py-20 bg-slate-100/60 dark:bg-slate-900/30 border-y border-slate-200/80 dark:border-slate-800/80">
+    class="py-24 bg-slate-100/50 dark:bg-slate-900/25 border-y border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Features</span>
+      <div class="max-w-2xl mb-14 reveal">
+        <span class="text-xs font-semibold tracking-widest uppercase text-brand-600 dark:text-brand-400">核心能力</span>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">
           突破系统边界，雕琢每一处细节
         </h2>
-        <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+        <p class="text-slate-600 dark:text-slate-400 mt-3 text-base max-w-[58ch]">
           利用现代逆向技术与系统官方同步通道，打造纯粹、稳定且免越狱的深度客制化体验。
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- 特性 1 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- 特性 1 (主推大卡 7 列) -->
         <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-brand-500/40 transition-all duration-200">
-          <div
-            class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-5">
-            🎨
+          class="md:col-span-7 reveal bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-7 hover:border-brand-500/40 transition-colors duration-200 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-5 border border-brand-100 dark:border-brand-900/60">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Apple 钱包卡面随心定制</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-[56ch]">
+              为 Apple Pay、Apple Cash 或 Suica / 交通卡赋予专属图案。支持单卡独立美化或一键批量应用，自动生成标准的 1536×969 高清渲染图，丝毫不影响实体刷卡与安全芯片验证。
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Apple 钱包卡面随心定制</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            为 Apple Pay、Apple Cash 或 Suica/交通卡赋予专属图案。支持单卡独立美化或一键批量应用，自动生成标准的 1536×969 高清渲染图。
-          </p>
-          <span
-            class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-            全卡种无缝适配
-          </span>
-        </div>
-
-        <!-- 特性 2 -->
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-brand-500/40 transition-all duration-200">
-          <div
-            class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-5">
-            🔢
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">锁屏按键主题 (.passthm)</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            无缝兼容热门的 Cowabunga 与 Nugget 主题包。支持将精美按键贴图直接写入 iOS 18+ 锁屏缓存，开机解锁尽显独特品味。
-          </p>
-          <span
-            class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-            支持 TelephonyUI-10
-          </span>
-        </div>
-
-        <!-- 特性 3 -->
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-brand-500/40 transition-all duration-200">
-          <div
-            class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-5">
-            📱
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">iOS 原生手机端免电脑</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            AirCard-iOS 借助 LocalDevVPN 本地回环与 AirTraffic 协议，无需数据线连接电脑，在 iPhone 上即可直接完成卡面与主题注入。
-          </p>
-          <span
-            class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-            随时随地自由换装
-          </span>
-        </div>
-
-        <!-- 特性 4 -->
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-brand-500/40 transition-all duration-200">
-          <div
-            class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-5">
-            🖼️
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">PosterBoard 壁纸与 NeoSpring 注销</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            v1.3 重磅支持导入 <code>.tendies</code> 锁屏壁纸归档包，自动注入 PosterBoard 容器；集成 NeoSpring 技术，刷写后自动注销生效，告别重启手机。
-          </p>
-          <div class="flex items-center justify-between">
-            <span
-              class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-              .tendies 架构 · 免重启
-            </span>
-            <a href="https://191.bz/tendies-wallpaper?from=ghpaircard" target="_blank"
-              class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
-              交互壁纸 ➔
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">1536 × 969 标准分辨率 · 全卡种适配</span>
+            <a href="cards/index.html" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
+              <span>浏览卡面模版</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
-        <!-- 特性 5 -->
+        <!-- 特性 2 (5 列) -->
         <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-brand-500/40 transition-all duration-200">
-          <div
-            class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-5">
-            ⚡
+          class="md:col-span-5 reveal bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-7 hover:border-brand-500/40 transition-colors duration-200 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-5 border border-brand-100 dark:border-brand-900/60">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">锁屏按键主题 (.passthm)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              无缝兼容 Cowabunga 与 Nugget 主题包，将精美按键贴图直接写入 iOS 18+ 锁屏缓存，开机解锁尽显独特品味。
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">极致原生架构与超轻体积</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            macOS 版原生通用双架构，免 Python/Homebrew；Windows 版采用 Rust 编写，单个可执行文件仅约 7.5 MB，秒开运行。
-          </p>
-          <span
-            class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-            Rust & SwiftUI 驱动
-          </span>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">支持 TelephonyUI-10</span>
+            <a href="pass-themes/index.html" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
+              <span>查看主题库</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
 
-        <!-- 特性 6 -->
+        <!-- 特性 3 (4 列) -->
         <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-brand-500/40 transition-all duration-200">
-          <div
-            class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-5">
-            🔄
+          class="md:col-span-4 reveal bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 hover:border-brand-500/40 transition-colors duration-200 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4 border border-brand-100 dark:border-brand-900/60">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">iOS 原生手机端免电脑</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              借助 LocalDevVPN 本地回环与 AirTraffic 协议，无需数据线连接电脑，在 iPhone 上即可直接完成卡面与主题注入。
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">安全可靠，随时无损还原</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            利用苹果原生 AirTraffic 传输通道，不修改底层系统分区，不触发系统封锁。内置状态快照与一键恢复引擎，随时还原初始状态。
-          </p>
-          <span
-            class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-            零破坏 · 随心备份
-          </span>
+          <span class="mt-4 inline-block text-xs font-medium text-slate-500 dark:text-slate-400">随时随地自由换装</span>
+        </div>
+
+        <!-- 特性 4 (4 列) -->
+        <div
+          class="md:col-span-4 reveal bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 hover:border-brand-500/40 transition-colors duration-200 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4 border border-brand-100 dark:border-brand-900/60">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">PosterBoard 壁纸与免重启</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              v1.3 支持导入 <code class="font-mono text-xs">.tendies</code> 锁屏壁纸归档包；集成 NeoSpring 技术，刷写后自动注销生效。
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">.tendies 架构</span>
+            <a href="https://191.bz/tendies-wallpaper?from=ghpaircard" target="_blank" rel="noopener"
+              class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
+              <span>交互壁纸</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 特性 5 (4 列) -->
+        <div
+          class="md:col-span-4 reveal bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 hover:border-brand-500/40 transition-colors duration-200 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4 border border-brand-100 dark:border-brand-900/60">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">极致原生架构与无损还原</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              macOS 原生双架构免依赖；Windows 采用 Rust 打造仅约 7.5 MB。内置快照引擎，随时一键无损还原初始状态。
+            </p>
+          </div>
+          <span class="mt-4 inline-block text-xs font-medium text-slate-500 dark:text-slate-400">Rust &amp; SwiftUI · 零破坏</span>
         </div>
       </div>
     </div>
@@ -739,22 +767,22 @@
       </div>
 
       <!-- 展区底部 CTA 行动呼吁卡片 -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-900/50 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 glass-panel flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
         <div class="space-y-1.5 text-center sm:text-left">
           <div class="flex items-center justify-center sm:justify-start gap-2">
-            <span class="text-lg">🎨</span>
-            <h3 class="font-bold text-lg sm:text-xl">已收录全网 27+ 款高品质热门锁屏按键主题</h3>
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            <h3 class="font-bold text-lg sm:text-xl text-slate-900 dark:text-white">已收录全网 27+ 款高品质热门锁屏按键主题</h3>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
             太空狼人杀、我的世界、七龙珠、宝可梦、Linux 极客、音游 OSU! 等多重风格已配备光鸭网盘极速直链下载，持续同步更新。
           </p>
         </div>
         <div class="flex items-center gap-3 shrink-0 flex-wrap justify-center">
-          <a href="pass-themes/index.html" class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-brand-500 to-cyan-500 hover:from-brand-600 hover:to-cyan-600 text-white shadow-lg shadow-brand-500/25 hover:scale-[1.02] transition-all">
-            浏览全部 27 款主题 ➔
+          <a href="pass-themes/index.html" class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-tinted transition-all">
+            浏览全部 27 款主题 →
           </a>
-          <a href="tutorial.html" class="px-5 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all">
-            📖 导入使用教程
+          <a href="tutorial.html" class="px-5 py-3 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all">
+            导入使用教程
           </a>
         </div>
       </div>
@@ -1134,128 +1162,162 @@
   </section>
 
 
-  <!-- 常见问题与排障 (FAQ) -->
+  <!-- 常见问题与排障 (FAQ - 侧边引导 + 渐进式展开) -->
   <section id="faq"
-    class="py-20 bg-slate-100/60 dark:bg-slate-900/30 border-y border-slate-200/80 dark:border-slate-800/80">
+    class="py-24 bg-slate-100/50 dark:bg-slate-900/25 border-y border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">FAQ</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">
-          常见问题与排障指南
-        </h2>
-        <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
-          遇到疑问或异常？这里为你整理了高频问题的排查方案。
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-            <span class="text-brand-600 dark:text-brand-400">❓</span> 使用 AirCard 会导致封号或影响 Apple Pay 支付吗？
-          </h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            不会。AirCard 仅仅替换了 iOS 本地系统缓存中的卡面展示图片（<code>cardBackgroundCombined@3x.png</code> 等）以及拨号盘图形缓存，并没有触碰底层 Secure
-            Enclave 安全芯片或篡改银行卡实际凭据。Apple Pay 的刷卡支付和安全验证完全不受任何影响。
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-24 reveal">
+          <span class="text-xs font-semibold tracking-widest uppercase text-brand-600 dark:text-brand-400">FAQ</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">
+            常见问题与排障指南
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-base leading-relaxed">
+            遇到疑问或异常？这里整理了高频问题的排查方案，点击条目即可展开详细步骤。
           </p>
+          <a href="tutorial.html"
+            class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+            <span>前往完整图文教程</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
 
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-            <span class="text-brand-600 dark:text-brand-400">❓</span> 为什么写入锁屏按键主题后，屏幕依然显示系统默认字体？
-          </h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            最常见的原因是开启了系统<strong>“粗体文本”</strong>。请打开 iPhone 的<strong>“设置 ➔ 显示与亮度”</strong>，务必将<strong>“粗体文本 (Bold
-              Text)”关闭</strong>。开启粗体后，iOS 会跳过图形缓存直接由系统渲染矢量字形。
-          </p>
-        </div>
+        <div class="lg:col-span-8 space-y-3 reveal">
+          <!-- FAQ 1 (默认展开) -->
+          <div data-faq-item
+            class="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-hidden transition-colors">
+            <button data-faq-trigger type="button" aria-expanded="true"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+              <span class="text-base font-semibold text-slate-900 dark:text-white">使用 AirCard 会导致封号或影响 Apple Pay 支付吗？</span>
+              <svg data-faq-icon class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div data-faq-panel class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 pt-4">
+              不会。AirCard 仅仅替换了 iOS 本地系统缓存中的卡面展示图片（<code>cardBackgroundCombined@3x.png</code> 等）以及拨号盘图形缓存，并没有触碰底层 Secure Enclave 安全芯片或篡改银行卡实际凭据。Apple Pay 的刷卡支付和安全验证完全不受任何影响。
+            </div>
+          </div>
 
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-            <span class="text-brand-600 dark:text-brand-400">❓</span> Windows 提示设备未连接或 AirTraffic 同步失败？
-          </h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            这是 Windows 环境下最常见的问题，由于苹果驱动被篡改或损坏。请安装 <strong>3uTools (爱思助手)</strong>，拔出数据线，点击<strong>“工具箱 ➔ 修复驱动 ➔
-              立即修复”</strong>，修复完成后重新插入手机信任即可。
-          </p>
-        </div>
+          <!-- FAQ 2 -->
+          <div data-faq-item
+            class="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-hidden transition-colors">
+            <button data-faq-trigger type="button" aria-expanded="false"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+              <span class="text-base font-semibold text-slate-900 dark:text-white">为什么写入锁屏按键主题后，屏幕依然显示系统默认字体？</span>
+              <svg data-faq-icon class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div data-faq-panel class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 pt-4">
+              最常见的原因是开启了系统<strong>“粗体文本”</strong>。请打开 iPhone 的<strong>“设置 ➔ 显示与亮度”</strong>，务必将<strong>“粗体文本 (Bold Text)”关闭</strong>。开启粗体后，iOS 会跳过图形缓存直接由系统渲染矢量字形。
+            </div>
+          </div>
 
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-            <span class="text-brand-600 dark:text-brand-400">❓</span> macOS 提示“无法打开 AirCard，因为无法验证开发者”？
-          </h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            这是 macOS Gatekeeper 安全机制。请在访达中右键点击 <code>AirCard.app</code> ➔ 选择“打开”；或在终端中运行
-            <code>sudo xattr -cr /Applications/AirCard.app</code> 即可永久解除拦截。
-          </p>
-        </div>
+          <!-- FAQ 3 -->
+          <div data-faq-item
+            class="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-hidden transition-colors">
+            <button data-faq-trigger type="button" aria-expanded="false"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+              <span class="text-base font-semibold text-slate-900 dark:text-white">Windows 提示设备未连接或 AirTraffic 同步失败？</span>
+              <svg data-faq-icon class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div data-faq-panel class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 pt-4">
+              这是 Windows 环境下最常见的问题，由于苹果驱动被篡改或损坏。请安装 <strong>3uTools (爱思助手)</strong>，拔出数据线，点击<strong>“工具箱 ➔ 修复驱动 ➔ 立即修复”</strong>，修复完成后重新插入手机信任即可。
+            </div>
+          </div>
 
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-            <span class="text-brand-600 dark:text-brand-400">❓</span> AirCard-iOS 手机端提示配对失败或无法连接回环？
-          </h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            请确认已在后台保持开启 <strong>LocalDevVPN</strong>，回环地址指向 <code>127.0.0.1</code> 或 <code>10.7.0.1</code>。接着前往“设置 ➔
-            隐私与安全性 ➔ 开发者模式”，点击“与 AirCard-iOS 配对”确认授权。
-          </p>
-        </div>
+          <!-- FAQ 4 -->
+          <div data-faq-item
+            class="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-hidden transition-colors">
+            <button data-faq-trigger type="button" aria-expanded="false"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+              <span class="text-base font-semibold text-slate-900 dark:text-white">macOS 提示“无法打开 AirCard，因为无法验证开发者”？</span>
+              <svg data-faq-icon class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div data-faq-panel class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 pt-4">
+              这是 macOS Gatekeeper 安全机制。请在访达中右键点击 <code>AirCard.app</code> ➔ 选择“打开”；或在终端中运行 <code>sudo xattr -cr /Applications/AirCard.app</code> 即可永久解除拦截。
+            </div>
+          </div>
 
-        <div
-          class="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-            <span class="text-brand-600 dark:text-brand-400">❓</span> 如何恢复回原来的默认卡面和锁屏按键？
-          </h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            AirCard 内置 Books 快照还原机制。在 App 中点击“Restore / 还原默认”，或者在系统钱包中移除卡片后重新添加，即可一键恢复苹果官方原始外观。
-          </p>
+          <!-- FAQ 5 -->
+          <div data-faq-item
+            class="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-hidden transition-colors">
+            <button data-faq-trigger type="button" aria-expanded="false"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+              <span class="text-base font-semibold text-slate-900 dark:text-white">AirCard-iOS 手机端提示配对失败或无法连接回环？</span>
+              <svg data-faq-icon class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div data-faq-panel class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 pt-4">
+              请确认已在后台保持开启 <strong>LocalDevVPN</strong>，回环地址指向 <code>127.0.0.1</code> 或 <code>10.7.0.1</code>。接着前往“设置 ➔ 隐私与安全性 ➔ 开发者模式”，点击“与 AirCard-iOS 配对”确认授权。
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div data-faq-item
+            class="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-hidden transition-colors">
+            <button data-faq-trigger type="button" aria-expanded="false"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+              <span class="text-base font-semibold text-slate-900 dark:text-white">如何恢复回原来的默认卡面和锁屏按键？</span>
+              <svg data-faq-icon class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div data-faq-panel class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 pt-4">
+              AirCard 内置 Books 快照还原机制。在 App 中点击“Restore / 还原默认”，或者在系统钱包中移除卡片后重新添加，即可一键恢复苹果官方原始外观。
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 官方社区导流卡片 -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
     <div
-      class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-brand-700 to-indigo-800 p-8 sm:p-12 text-white shadow-xl">
-      <div class="absolute -right-16 -top-16 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      class="relative overflow-hidden rounded-3xl bg-brand-600 dark:bg-brand-950/90 border border-brand-500/40 dark:border-brand-800/80 p-8 sm:p-12 text-white shadow-tinted-lg">
+      <div class="absolute -right-16 -top-16 w-80 h-80 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
         <div class="space-y-3 text-center lg:text-left max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/20">
-            <span>👥</span> 官方玩家交流群已开放
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-medium bg-white/15 text-white border border-white/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+            官方玩家交流群已开放
           </div>
           <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            加入 AirCard & 交互壁纸 交流群
+            加入 AirCard &amp; 交互壁纸交流群
           </h3>
           <p class="text-sm text-brand-100/90 leading-relaxed">
-            QQ 群号：<span class="font-mono font-bold text-white bg-white/20 px-2 py-0.5 rounded">776092660</span>。与海量免越狱美化玩家交流，获取一手 Apple Pay 超清卡面、.passthm 锁屏按键与测试包。
+            QQ 群号：<span class="font-mono font-bold text-white bg-white/20 px-2 py-0.5 rounded tabular-nums">776092660</span>。与免越狱美化玩家交流，获取 Apple Pay 超清卡面、.passthm 锁屏按键与测试包。
           </p>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-          <a href="https://191.bz/tendies-wallpaper?from=ghpaircard" target="_blank"
-            class="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/20 transition-all inline-flex items-center gap-1.5">
-            <span>✨ 交互壁纸</span>
-            <span>➔</span>
-          </a>
           <a href="community.html"
-            class="px-6 py-3 rounded-full bg-white text-brand-700 hover:bg-brand-50 font-bold text-sm shadow-md hover:scale-105 transition-all">
-            👉 进入官方社区
+            class="px-6 py-3 rounded-full bg-white text-brand-700 hover:bg-brand-50 font-bold text-sm shadow-sm transition-all">
+            进入官方社区 →
           </a>
           <a href="https://qm.qq.com/q/Ur0JyLUpOi" target="_blank" rel="noopener noreferrer"
             class="community-join-link px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/20 transition-all">
-            🚀 快捷加群
+            快捷加群
+          </a>
+          <a href="https://191.bz/tendies-wallpaper?from=ghpaircard" target="_blank" rel="noopener"
+            class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/15 transition-all inline-flex items-center gap-1.5">
+            <span>交互壁纸</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <!-- 页脚 -->
   <footer
-    class="bg-white dark:bg-[#070910] border-t border-slate-200/80 dark:border-slate-800/80 py-12 text-sm text-slate-500 dark:text-slate-400">
+    class="relative z-10 bg-white dark:bg-[#070910] border-t border-slate-200/80 dark:border-slate-800/80 py-12 text-sm text-slate-500 dark:text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div
         class="flex flex-col sm:flex-row justify-between items-center gap-6 pb-8 border-b border-slate-100 dark:border-slate-800/60">
@@ -1270,7 +1332,7 @@
           <a href="#features" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">功能特性</a>
           <a href="cards/index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">卡面模版</a>
           <a href="pass-themes/index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">锁屏按键</a>
-          <a href="https://191.bz/tendies-wallpaper?from=ghpaircard" target="_blank"
+          <a href="https://191.bz/tendies-wallpaper?from=ghpaircard" target="_blank" rel="noopener"
             class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">交互壁纸</a>
           <a href="download.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">下载中心</a>
           <a href="tutorial.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">使用教程</a>
@@ -1280,7 +1342,7 @@
       </div>
 
       <div class="text-center text-xs text-slate-400 dark:text-slate-500 mt-8 space-y-1">
-        <p>本网站为 AirCard 中文汉化文档镜像，旨在方便中文用户阅读、学习与研究。所有权利归原作者 <a href="#" target="_blank" rel="noopener" class="hover:text-brand-600 dark:hover:text-brand-400 underline transition-colors">@mak5er</a> 和 <a href="#" target="_blank" rel="noopener" class="hover:text-brand-600 dark:hover:text-brand-400 underline transition-colors">@Lumid-Off</a> 所有。</p>
+        <p>本网站为 AirCard 中文汉化文档镜像，旨在方便中文用户阅读、学习与研究。所有权利归原作者 <span class="font-medium text-slate-600 dark:text-slate-300">@mak5er</span> 与 <span class="font-medium text-slate-600 dark:text-slate-300">@Lumid-Off</span> 所有。</p>
         <p>© 2026 aircardios · MIT / GPL 开放源代码许可</p>
       </div>
     </div>
